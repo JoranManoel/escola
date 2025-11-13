@@ -10,7 +10,7 @@
 
 <table class='table table-hover table-bordered '>
     <thead class='table-primary'>
-        <th>Nome</th><th>Nota</th><th>Ação</th>
+        <th>Nome</th><th>Nota</th><th>Situação</th><th>Ação</th>
     </thead>
     <tbody>
         <?php 
@@ -18,7 +18,14 @@
                 while($aluno = $result->fetch_object()){
                     echo "<tr>
                             <td> $aluno->nome </td>
-                            <td> $aluno->nota</td>
+                            <td> $aluno->nota</td>";
+                    if($aluno->nota >= 8){
+                        echo "<td class='text-success'>Aprovado</td>";
+                    }else{
+                        echo "<td class='text-danger'>Reprovado</td>";
+                    }
+
+                    echo "
                             <td class='col-2'>
                                 <a class='btn btn-sm btn-warning' href='?pagina=editar&id=$aluno->id'>EDITAR </a>
                                 <a class='btn btn-sm btn-danger' href='aluno/apagar.php?id=$aluno->id'> EXCLUIR</a>
